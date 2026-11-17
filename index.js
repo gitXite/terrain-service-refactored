@@ -38,8 +38,8 @@ app.post('/generate', async (req, res) => {
             nwLng: parseFloat(nwLng),
             seLat: parseFloat(seLat),
             seLng: parseFloat(seLng),
-            format,
-            resolution,
+            format: format != null ? format : 'rect',
+            resolution: resolution != null ? resolution : 'auto',
             zScale: parseFloat(zScale),
             baseHeight: baseHeight != null ? parseFloat(baseHeight) : parseFloat(3.0),
             waterDrop: waterDrop != null ? parseFloat(waterDrop) : parseFloat(1.0),
@@ -53,7 +53,7 @@ app.post('/generate', async (req, res) => {
         // adding s3 fetching later
         // console.log('Generating terrain:', terrainReq);
 
-        const cmd = `${cli} --bbox ${nwLat},${nwLng},${seLat},${seLng} --format rect --zscale ${zScale} --output ${outputSTL}`;
+        const cmd = `${cli} --bbox ${terrainReq.nwLat},${terrainReq.nwLng},${terrainReq.seLat},${terrainReq.seLng} --format ${terrainReq.format} --resolution ${terrainReq.resolution} --zscale ${terrainReq.zScale} --output ${outputSTL}`;
 
         await new Promise((resolve, reject) => {
             exec(cmd, (err, stdout, stderr) => {

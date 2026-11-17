@@ -361,7 +361,7 @@ dem_resolution_t terrain_select_resolution(
     const model_dims_t* dims = &MODEL_DIMS[format];
     
     // Target ~0.5mm per sample for good 3D print detail
-    float target_mm_per_sample = 0.5f;
+    float target_mm_per_sample = 0.2f;
     int target_samples = (int)(dims->width_mm / target_mm_per_sample);
     
     // Calculate meters per degree (approximate at mid-latitudes)
