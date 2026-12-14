@@ -1,9 +1,11 @@
 *.hgt
+*.tif
 *.stl
 *.zip
 *.log
 /hgt_files/*
 /stl_files/*
+/dtm_files/*
 /node_modules/*
 *.min.*
 elevstl
